@@ -12,7 +12,11 @@ print(class(data$Economy_status))                                    # "factor"
 data$Economy_status_Developed  <- NULL
 data$Economy_status_Developing <- NULL
 
+#on prends que les donnees de 2014 (annee commune a tous les pays)
+data <- subset(data, Year == 2014)
+
 #ecriture dans un nouveau csv
 write.csv(data, "data.csv", row.names = FALSE)
 
 View(read.table("data.csv", header=T,sep=','))
+View(read.table("data0.csv", header=T,sep=','))
