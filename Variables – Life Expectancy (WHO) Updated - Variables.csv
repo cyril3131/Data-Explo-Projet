@@ -1,0 +1,22 @@
+﻿Variable,Description,Unité,Type,Catégorie
+Country,Nom du pays,Aucune,Texte,Identification
+Region,"Région géographique du pays (Afrique, Asie, Union européenne, Amérique centrale et Caraïbes, etc.)",Aucune,Texte,Identification
+Year,Année d'observation (de 2000 à 2015),Année,Entier,Identification
+Infant_deaths,Décès de nourrissons (moins d'un an),Pour 1 000 habitants,Décimal,Mortalité
+Under_five_deaths,Décès d'enfants de moins de cinq ans,Pour 1 000 habitants,Décimal,Mortalité
+Adult_mortality,Mortalité adulte (probabilité de décéder entre 15 et 60 ans),Pour 1 000 habitants,Décimal,Mortalité
+Alcohol_consumption,Consommation d'alcool pur par habitant de plus de 15 ans,Litres par habitant,Décimal,Santé et nutrition
+Hepatitis_B,Couverture vaccinale contre l'hépatite B chez les enfants de 1 an,Pourcentage (%),Décimal,Vaccination
+Measles,Couverture vaccinale contre la rougeole chez les enfants de 1 an,Pourcentage (%),Décimal,Vaccination
+BMI,Indice de masse corporelle moyen de l'ensemble de la population,kg/m²,Décimal,Santé et nutrition
+Polio,Couverture vaccinale contre la polio chez les enfants de 1 an,Pourcentage (%),Décimal,Vaccination
+Diphtheria,Couverture vaccinale contre la diphtérie (DTC3) chez les enfants de 1 an,Pourcentage (%),Décimal,Vaccination
+Incidents_HIV,Incidence du VIH chez les 15-49 ans,Pour 1 000 habitants,Décimal,Santé et nutrition
+GDP_per_capita,PIB par habitant,USD courants,Décimal,Économie et démographie
+Population_mln,Population totale,Millions d'habitants,Décimal,Économie et démographie
+Thinness_ten_nineteen_years,Prévalence de la maigreur chez les 10-19 ans (IMC inférieur à -2 écarts-types sous la médiane),Pourcentage (%),Décimal,Santé et nutrition
+Thinness_five_nine_years,Prévalence de la maigreur chez les 5-9 ans (même seuil d'IMC),Pourcentage (%),Décimal,Santé et nutrition
+Schooling,Nombre moyen d'années passées dans le système scolaire par les 25 ans et plus,Années,Décimal,Éducation
+Economy_status_Developed,"Indicatrice : 1 si le pays est développé, 0 sinon",Binaire (0/1),Entier,Classification économique
+Economy_status_Developing,"Indicatrice : 1 si le pays est en développement, 0 sinon",Binaire (0/1),Entier,Classification économique
+Life_expectancy,Espérance de vie moyenne des deux sexes à la naissance (variable cible habituelle),Années,Décimal,Variable cible
