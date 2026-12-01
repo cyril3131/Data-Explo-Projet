@@ -1,0 +1,11 @@
+ACP generale pour voir developé / en developpement
+--> faire des recherche sur les groupes
+
+Tache :
+ -acp
+ -analyse bivariée : couple a analysé : 
+ -
+ 
+ donneees probable pour analyse developé / en developpement :
+  - annee d'etude (interssante)
+  
