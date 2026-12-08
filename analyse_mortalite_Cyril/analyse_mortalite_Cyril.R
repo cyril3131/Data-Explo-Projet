@@ -22,18 +22,20 @@ cat("Nombre de pays :", nrow(data), "\n\n")
 cat("=== Résumé Infant_deaths ===\n");     print(summary(x)); cat("Écart-type :", sd(x), "\n\n")
 cat("=== Résumé Under_five_deaths ===\n"); print(summary(y)); cat("Écart-type :", sd(y), "\n\n")
 
+png("1_histogrammes.png", width = 1000, height = 450)
 par(mfrow = c(1, 2))
 hist(x, breaks = 20, col = "skyblue",  main = "Mortalité infantile (2014)",
      xlab = "Décès < 1 an pour 1000 naissances", ylab = "Nombre de pays")
 hist(y, breaks = 20, col = "salmon", main = "Mortalité avant 5 ans (2014)",
      xlab = "Décès < 5 ans pour 1000 naissances", ylab = "Nombre de pays")
-par(mfrow = c(1, 1))
+invisible(dev.off())
 
 # ---------------------------------------------------------------------
 # 2. Nuage de points + droite de régression
 # ---------------------------------------------------------------------
 couleurs <- ifelse(data$Economy_status == "Developed", "blue", "red")
 
+png("2_nuage_de_points.png", width = 800, height = 600)
 plot(x, y, pch = 19, col = couleurs,
      main = "Mortalité avant 5 ans en fonction de la mortalité infantile (2014)",
      xlab = "Mortalité infantile (pour 1000)", ylab = "Mortalité avant 5 ans (pour 1000)")
@@ -43,6 +45,7 @@ abline(0, 1, lty = 2, col = "grey40")   # droite y = x (référence)
 legend("topleft", legend = c("Developed", "Developing", "Régression", "y = x"),
        col = c("blue", "red", "black", "grey40"), pch = c(19, 19, NA, NA),
        lty = c(NA, NA, 1, 2), lwd = c(NA, NA, 2, 1))
+invisible(dev.off())
 
 # ---------------------------------------------------------------------
 # 3. Corrélation
@@ -62,9 +65,11 @@ cat("Équation : Under_five_deaths =", round(coef(modele)[2], 3), "* Infant_deat
     round(coef(modele)[1], 3), "\n")
 cat("R² =", round(summary(modele)$r.squared, 4), "\n\n")
 
+png("3_residus.png", width = 800, height = 600)
 plot(x, residuals(modele), pch = 19, col = couleurs,
      main = "Résidus de la régression", xlab = "Mortalité infantile", ylab = "Résidu")
 abline(h = 0, lty = 2)
+invisible(dev.off())
 
 # ---------------------------------------------------------------------
 # 5. Part des décès avant 5 ans qui ont lieu avant 1 an
@@ -87,12 +92,13 @@ for (g in levels(data$Economy_status)) {
       " (n =", nrow(d), ")\n")
 }
 
+png("4_boxplots_statut.png", width = 1000, height = 450)
 par(mfrow = c(1, 2))
 boxplot(Infant_deaths ~ Economy_status, data = data, col = c("skyblue", "salmon"),
         main = "Mortalité infantile par statut", ylab = "Pour 1000 naissances", xlab = "")
 boxplot(Under_five_deaths ~ Economy_status, data = data, col = c("skyblue", "salmon"),
         main = "Mortalité avant 5 ans par statut", ylab = "Pour 1000 naissances", xlab = "")
-par(mfrow = c(1, 1))
+invisible(dev.off())
 
 # Test de différence entre les deux groupes (Wilcoxon car distributions asymétriques)
 cat("\n=== Test de Wilcoxon : Developed vs Developing ===\n")
