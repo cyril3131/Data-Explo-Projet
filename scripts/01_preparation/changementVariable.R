@@ -1,4 +1,4 @@
-data =read.table("data0.csv", header=T,sep=',') #ouverture du fichier
+data =read.table("data/data0.csv", header=T,sep=',') #ouverture du fichier
 View(data) #affichage du tableau en entier
 
 #creation d la nouvelle variabl et assignation
@@ -16,7 +16,7 @@ data$Economy_status_Developing <- NULL
 data <- subset(data, Year == 2014)
 
 #ecriture dans un nouveau csv
-write.csv(data, "data.csv", row.names = FALSE)
+write.csv(data, "data/data.csv", row.names = FALSE)
 
-View(read.table("data.csv", header=T,sep=','))
-View(read.table("data0.csv", header=T,sep=','))
+View(read.table("data/data.csv", header=T,sep=','))
+View(read.table("data/data0.csv", header=T,sep=','))

@@ -4,7 +4,7 @@
 #   - analyse bivariée de la mortalité avant 5 ans (analyse_bivariee_mortalite.R)
 #  Année : 2014 (même choix que l'ACP de Paul et changementVariable.R)
 #  Packages : FactoMineR, factoextra, rpart, cluster
-#  Marche lancé depuis la racine du projet OU depuis analyse_mortalite_Cyril/
+#  Marche lancé depuis la racine du projet OU depuis scripts/05_mortalite/
 # =====================================================================
 
 # install.packages(c("FactoMineR", "factoextra"))   # une seule fois
@@ -13,12 +13,12 @@ library(factoextra)
 library(rpart)
 library(cluster)
 
-racine <- if (file.exists("data0.csv")) "." else ".."
-dossier_fig <- file.path(racine, "analyse_mortalite_Cyril", "figures_developpement")
+racine <- if (file.exists("data/data0.csv")) "." else "../.."
+dossier_fig <- file.path(racine, "figures", "05_mortalite", "developpement")
 dir.create(dossier_fig, showWarnings = FALSE, recursive = TRUE)
 fig <- function(nom) file.path(dossier_fig, nom)
 
-d <- subset(read.csv(file.path(racine, "data0.csv")), Year == 2014)
+d <- subset(read.csv(file.path(racine, "data", "data0.csv")), Year == 2014)
 rownames(d) <- d$Country
 d$Statut  <- factor(ifelse(d$Economy_status_Developed == 1, "Developed", "Developing"))
 d$log_GDP <- log(d$GDP_per_capita)

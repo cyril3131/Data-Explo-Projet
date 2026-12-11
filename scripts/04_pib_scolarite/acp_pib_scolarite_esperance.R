@@ -9,7 +9,7 @@ library(FactoMineR)
 library(factoextra)
 
 # ---- 1. Données --------------------------------------------------------
-data <- read.csv("data.csv")
+data <- read.csv("data/data.csv")
 d <- subset(data, Year == 2014)          # data.csv contient 2000-2015 -> on garde 2014
 rownames(d) <- d$Country                 # les pays deviennent les noms de lignes
 

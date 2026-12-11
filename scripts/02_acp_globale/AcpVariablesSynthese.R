@@ -1,13 +1,15 @@
-d0 = read.table("data.csv", header = T, sep = ',')   # 1 ligne = 1 pays-année
+d0 = read.table("data/data.csv", header = T, sep = ',')   # 1 ligne = 1 pays-année
 View(d0)
 
 library(FactoMineR)                      # install.packages("FactoMineR") la 1re fois
 
 # ---------- MOYENNE PAR PAYS SUR LES ANNEES (1 ligne = 1 pays) ----------
-# Toutes les variables quantitatives, sauf Year (constante après moyenne : 2007,5 pour tous)
-vars <- names(d0)[sapply(d0, is.numeric)]
-vars <- vars[vars != "Year"]
-vars                                     # contrôle : 16 variables
+# 5 variables : PIB, alcool, scolarité, malnutrition (maigreur), mortalité infantile
+# Pour la malnutrition : Thinness_five_nine_years (5-9 ans). Pour les 10-19 ans,
+# remplacer par "Thinness_ten_nineteen_years".
+vars <- c("GDP_per_capita", "Alcohol_consumption", "Schooling",
+          "Thinness_five_nine_years", "Infant_deaths")
+vars                                     # contrôle : 5 variables
 
 d <- aggregate(d0[, vars], by = list(Country = d0$Country), FUN = mean)
 dim(d)                                   # contrôle : 179 lignes
@@ -20,7 +22,7 @@ table(statut)                            # contrôle : 37 Developed / 142 Develo
 rownames(d) <- d$Country
 d <- d[, vars]
 
-# ---------- ACP GLOBALE ----------
+# ---------- ACP GLOBALE (5 VARIABLES, SANS BMI) ----------
 res <- PCA(d, scale.unit = TRUE, ncp = 5, graph = FALSE)
 
 res$eig                                  # valeur propre, % de variance, % cumulé
@@ -68,7 +70,7 @@ dev.new()
 plot(coord, col = c("blue", "red")[km$cluster], pch = ifelse(statut == "Developed", 17, 19),
      xlab = paste0("Axe 1 (", round(res$eig[1, 2], 1), " %)"),
      ylab = paste0("Axe 2 (", round(res$eig[2, 2], 1), " %)"),
-     main = "ACP globale : classes k-means (couleur) et statut (forme)")
+     main = "ACP (5 variables) : classes k-means (couleur) et statut (forme)")
 abline(h = 0, v = 0, lty = 3, col = "grey60")
 text(coord[, 1], coord[, 2], labels = rownames(coord), cex = 0.5, pos = 3, col = "grey40")
 

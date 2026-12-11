@@ -1,4 +1,4 @@
-d0 = read.table("data.csv", header=T,sep=',') #ouverture du fichier (1 ligne = 1 pays-année)
+d0 = read.table("data/data.csv", header=T,sep=',') #ouverture du fichier (1 ligne = 1 pays-année)
 View(d0) #affichage du tableau en entier
 
 #vaccin avec les morts (antoine)

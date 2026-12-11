@@ -10,14 +10,14 @@
 #  R de base uniquement, aucun package à installer.
 # =====================================================================
 
-# Marche lancé depuis la racine du projet OU depuis analyse_mortalite_Cyril/ :
+# Marche lancé depuis la racine du projet OU depuis scripts/05_mortalite/ :
 # les données sont lues à la racine, les figures vont toujours dans
-# analyse_mortalite_Cyril/figures_bivariee/
-racine <- if (file.exists("data0.csv")) "." else ".."
-dossier_fig <- file.path(racine, "analyse_mortalite_Cyril", "figures_bivariee")
+# figures/05_mortalite/bivariee/
+racine <- if (file.exists("data/data0.csv")) "." else "../.."
+dossier_fig <- file.path(racine, "figures", "05_mortalite", "bivariee")
 dir.create(dossier_fig, showWarnings = FALSE, recursive = TRUE)
 fig <- function(nom) file.path(dossier_fig, nom)
-data0 <- read.csv(file.path(racine, "data0.csv"))
+data0 <- read.csv(file.path(racine, "data", "data0.csv"))
 
 # Statut économique en facteur (comme dans changementVariable.R)
 data0$Economy_status <- factor(data0$Economy_status_Developed, levels = c(1, 0),
