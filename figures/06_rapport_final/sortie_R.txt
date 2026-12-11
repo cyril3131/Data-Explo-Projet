@@ -1,0 +1,332 @@
+===== II. Contrôles =====
+Dimensions : 2864 21  NA : 0  doublons : 0 
+Measles = 64 : 486 lignes ; pays à Measles constante 16 ans : 66 
+Pays à VIH constant 16 ans : 49 
+Schooling identique à l'année précédente (%) : 2001-2014 entre 23.5 et 32.4 ; 2015 : 46.4 
+     Country Year Population_mln GDP_per_capita
+1050 Eritrea 2014           3.41            828
+585  Eritrea 2015           0.35           9011
+Tableau par pays : 179 pays
+
+===== III.A Univarié =====
+                               min      Q1     med      moy       Q3       max
+Life_expectancy              39.40   62.70   71.40    68.86    75.40     83.80
+Infant_deaths                 1.80    8.10   19.60    30.36    47.35    138.10
+Under_five_deaths             2.30    9.67   23.10    42.94    66.00    224.90
+Adult_mortality              49.38  106.91  163.84   192.25   246.79    719.36
+Alcohol_consumption           0.00    1.20    4.02     4.82     7.78     17.87
+Hepatitis_B                  12.00   78.00   89.00    84.29    96.00     99.00
+Measles                      10.00   64.00   83.00    77.34    93.00     99.00
+BMI                          19.80   23.20   25.50    25.03    26.40     32.10
+Polio                         8.00   81.00   93.00    86.50    97.00     99.00
+Diphtheria                   16.00   81.00   93.00    86.27    97.00     99.00
+Incidents_HIV                 0.01    0.08    0.15     0.89     0.46     21.68
+GDP_per_capita              148.00 1415.75 4217.00 11540.92 12557.00 112418.00
+Population_mln                0.08    2.10    7.85    36.68    23.69   1379.86
+Thinness_ten_nineteen_years   0.10    1.60    3.30     4.87     7.20     27.70
+Thinness_five_nine_years      0.10    1.60    3.40     4.90     7.30     28.60
+Schooling                     1.10    5.10    7.80     7.63    10.30     14.10
+                                  sd     CV  atyp
+Life_expectancy                 9.40  13.66  0.66
+Infant_deaths                  27.53  90.68  1.01
+Under_five_deaths              44.56 103.78  3.56
+Adult_mortality               114.89  59.76  3.91
+Alcohol_consumption             3.98  82.58  0.07
+Hepatitis_B                    15.99  18.97  5.73
+Measles                        18.66  24.12  1.22
+BMI                             2.19   8.76  0.87
+Polio                          15.08  17.43  6.63
+Diphtheria                     15.53  18.00  6.53
+Incidents_HIV                   2.38 266.24 16.10
+GDP_per_capita              16931.83 146.71 14.84
+Population_mln                136.46 372.08 12.64
+Thinness_ten_nineteen_years     4.44  91.20  3.11
+Thinness_five_nine_years        4.52  92.34  3.32
+Schooling                       3.17  41.55  0.00
+LE moy 68.86 med 71.4 sd 9.4 Tukey 43.65 94.45 
+LE 2000 : 66.36 (sd 10.15 ) 2015 : 71.46 (sd 7.81 )
+U5 moyenne 2000 : 57  2015 : 31.7 
+Pays extrêmes (moyenne 2000-2015) LE : Lesotho Central African Republic Eswatini | Iceland Switzerland Japan 
+U5 max (moyennes) :
+[1] 178.7 161.3 156.9 150.7 150.4
+[1] "Sierra Leone"             "Somalia"                 
+[3] "Chad"                     "Central African Republic"
+[5] "Niger"                   
+PIB moy 11541 med 4217 
+
+===== III.B.1 Région x statut =====
+                               
+                                Developed Developing Sum
+  Africa                                0         51  51
+  Asia                                  1         26  27
+  Central America and Caribbean         0         19  19
+  European Union                       27          0  27
+  Middle East                           1         13  14
+  North America                         2          1   3
+  Oceania                               2          9  11
+  Rest of Europe                        4         11  15
+  South America                         0         12  12
+  Sum                                  37        142 179
+                             
+                              Developed Developing Sum
+  Afrique                             0         51  51
+  Amériques                           2         32  34
+  Asie, Moyen-Orient, Océanie         4         48  52
+  Europe                             31         11  42
+  Sum                                37        142 179
+t_ij min : 7  chi2 = 95.5  ddl = 3  seuil = 7.81 
+                             
+                              Developed Developing
+  Afrique                           0.0      100.0
+  Amériques                         5.9       94.1
+  Asie, Moyen-Orient, Océanie       7.7       92.3
+  Europe                           73.8       26.2
+
+===== III.B.2 Quali x quanti =====
+Life_expectancy  statut : 24.263 64.172 88.435 0.274  | région : 54.939 33.495 88.435 0.621 
+Under_five_deaths  statut : 362.294 1623.494 1985.789 0.182  | région : 1153.629 832.16 1985.789 0.581 
+Infant_deaths  statut : 171.667 586.416 758.083 0.226  | région : 434.696 323.387 758.083 0.573 
+Alcohol_consumption  statut : 7.123 8.727 15.85 0.449  | région : 9.515 6.335 15.85 0.6 
+log_GDP  statut : 0.16 0.233 0.393 0.407  | région : 0.194 0.199 0.393 0.493 
+Schooling  statut : 3.613 6.442 10.055 0.359  | région : 5.458 4.597 10.055 0.543 
+Moyennes par statut :
+           Life_expectancy Under_five_deaths Infant_deaths Alcohol_consumption
+Developed             78.5               5.6           4.7                10.0
+Developing            66.3              52.7          37.1                 3.5
+           GDP_per_capita Schooling
+Developed         33683.5      11.4
+Developing         5771.4       6.7
+Médianes U5 par statut : 4.9 33.7 
+                              n_pays LE_moy U5_med Alcool_moy pct_Dev
+North America                      3   77.8    7.7       7.05      67
+European Union                    27   77.7    4.9      10.79     100
+Rest of Europe                    15   74.5    9.9       7.58      27
+Middle East                       14   74.0   13.8       0.88       7
+South America                     12   72.8   20.9       5.75       0
+Central America and Caribbean     19   72.4   20.3       5.62       0
+Asia                              27   69.5   36.8       2.40       4
+Oceania                           11   69.5   28.0       2.88      18
+Africa                            51   57.8   93.7       2.98       0
+                            statut region
+Alcohol_consumption          0.449  0.600
+GDP_per_capita               0.446  0.312
+log_GDP                      0.407  0.493
+Schooling                    0.359  0.543
+Infant_deaths                0.226  0.573
+Adult_mortality              0.184  0.526
+Under_five_deaths            0.182  0.581
+Thinness_ten_nineteen_years  0.173  0.415
+Thinness_five_nine_years     0.172  0.422
+Measles                      0.089  0.209
+Diphtheria                   0.084  0.223
+Polio                        0.080  0.230
+BMI                          0.059  0.505
+Incidents_HIV                0.031  0.231
+Hepatitis_B                  0.013  0.094
+Population_mln               0.001  0.112
+LE (moy. par pays) min Developed : 72.4 Latvia  ; Developing au-dessus : 48 
+
+===== III.B.3 Quanti x quanti =====
+            Adult_mortality           Under_five_deaths 
+                     -0.945                      -0.920 
+              Infant_deaths               Incidents_HIV 
+                     -0.920                      -0.553 
+Thinness_ten_nineteen_years    Thinness_five_nine_years 
+                     -0.468                      -0.458 
+             Population_mln         Alcohol_consumption 
+                      0.026                       0.399 
+                Hepatitis_B                     Measles 
+                      0.418                       0.490 
+                        BMI                  Diphtheria 
+                      0.598                       0.628 
+                      Polio                   Schooling 
+                      0.641                       0.732 
+                    log_GDP 
+                      0.796 
+                  Schooling                     log_GDP 
+                     -0.773                      -0.759 
+                      Polio                  Diphtheria 
+                     -0.743                      -0.725 
+                        BMI                     Measles 
+                     -0.665                      -0.513 
+                Hepatitis_B         Alcohol_consumption 
+                     -0.507                      -0.409 
+             Population_mln               Incidents_HIV 
+                     -0.005                       0.370 
+   Thinness_five_nine_years Thinness_ten_nineteen_years 
+                      0.451                       0.467 
+            Adult_mortality 
+                      0.802 
+r PIB brut/LE 0.583  r(Infant,U5) 0.986  r(Polio,Diph) 0.953  r(Thin) 0.939 
+r(log PIB, Schooling) = 0.776 
+Under_five_deaths ~ Infant_deaths : a = 1.595  b = -5.5  R2 = 0.972 
+Life_expectancy ~ log_GDP : a = 11.93  b = 25.338  R2 = 0.633 
+Life_expectancy ~ Schooling : a = 2.172  b = 52.277  R2 = 0.537 
+Part moyenne des décès < 5 ans survenus avant 1 an : 78.8 % ; par statut : 82.8 77.8 ; Afrique : 67.9 
+rstandard hors [-2;2] : 5.5 % ; pays concernés :
+
+Equatorial Guinea          Eswatini           Nigeria           Lesotho 
+               16                16                16                15 
+     South Africa            Angola 
+               12                11 
+VIH moyen résidus < -2 : 7.61 vs 0.89 
+r(alcool, Life_expectancy ) global 0.399 ; par statut -0.416 0.115 
+r(alcool, Under_five_deaths ) global -0.409 ; par statut 0.086 -0.2 
+r(alcool, log PIB) 0.556 
+r(x, U5) chez les Developing :
+                 log_GDP                Schooling            Incidents_HIV 
+                  -0.724                   -0.734                    0.331 
+Thinness_five_nine_years               Diphtheria                  Measles 
+                   0.332                   -0.700                   -0.463 
+                     BMI      Alcohol_consumption 
+                  -0.653                   -0.200 
+
+===== IV.A ACP générale =====
+       eigenvalue percentage of variance cumulative percentage of variance
+comp 1       7.96                  53.08                             53.08
+comp 2       1.74                  11.63                             64.71
+comp 3       1.46                   9.74                             74.45
+comp 4       1.08                   7.19                             81.64
+comp 5       0.72                   4.80                             86.44
+comp 6       0.60                   3.99                             90.42
+                            Dim.1 Dim.2 Dim.3  ctr1  ctr2  ctr3
+Infant_deaths               -0.94 -0.11  0.13 11.12  0.75  1.24
+Under_five_deaths           -0.93 -0.14  0.15 10.88  1.17  1.54
+Adult_mortality             -0.77 -0.09  0.54  7.50  0.50 19.73
+Alcohol_consumption          0.56 -0.34  0.13  3.94  6.76  1.23
+Hepatitis_B                  0.64  0.54  0.33  5.12 16.71  7.37
+Measles                      0.68  0.10  0.12  5.79  0.56  1.07
+BMI                          0.75 -0.26  0.12  7.03  3.87  1.07
+Polio                        0.82  0.46  0.19  8.50 12.28  2.35
+Diphtheria                   0.81  0.49  0.19  8.18 13.73  2.37
+Incidents_HIV               -0.34 -0.01  0.79  1.42  0.01 42.99
+log_GDP                      0.83 -0.14 -0.08  8.75  1.20  0.48
+log_Pop                     -0.20  0.13 -0.49  0.51  0.95 16.47
+Thinness_ten_nineteen_years -0.70  0.59 -0.12  6.13 19.83  0.96
+Thinness_five_nine_years    -0.69  0.59 -0.13  6.01 19.85  1.09
+Schooling                    0.85 -0.18 -0.02  9.12  1.83  0.03
+LE sup : 0.89 0.08 -0.38 
+                              Dim.1 Dim.2
+Africa                        -3.00 -0.06
+Asia                          -0.90  1.41
+Central America and Caribbean  1.22 -0.09
+European Union                 2.99 -0.59
+Middle East                    0.99  0.72
+North America                  2.49 -1.07
+Oceania                        0.49 -1.18
+Rest of Europe                 2.19 -0.42
+South America                  1.14 -0.40
+Developed                      3.01 -0.67
+Developing                    -0.78  0.17
+Extrêmes axe 1 : Chad Somalia Central African Republic | Luxembourg Cyprus Czechia 
+Extrêmes axe 2 : India Bhutan Sri Lanka Vietnam Maldives 
+eta2 axe1 ~ statut 0.297  ~ région 0.612 
+
+===== IV.B ACP de synthèse =====
+       eigenvalue percentage of variance cumulative percentage of variance
+comp 1       3.55                  59.23                             59.23
+comp 2       1.02                  16.94                             76.17
+comp 3       0.58                   9.66                             85.83
+comp 4       0.48                   8.03                             93.86
+comp 5       0.22                   3.67                             97.53
+comp 6       0.15                   2.47                            100.00
+                         Dim.1 Dim.2 Dim.3  ctr1  ctr2
+log_GDP                   0.89  0.04  0.25 22.24  0.19
+Schooling                 0.92  0.10  0.14 23.79  0.91
+Under_five_deaths        -0.87  0.20 -0.32 21.19  3.90
+Thinness_five_nine_years -0.73 -0.08  0.56 15.13  0.60
+Incidents_HIV            -0.34  0.89  0.19  3.17 78.51
+Alcohol_consumption       0.72  0.40 -0.21 14.48 15.89
+LE sup : 0.86 -0.36 0.23 
+                              Dim.1 Dim.2
+Africa                        -1.97  0.57
+Asia                          -0.78 -0.65
+Central America and Caribbean  0.56 -0.14
+European Union                 2.43  0.34
+Middle East                    0.15 -0.80
+North America                  2.10  0.02
+Oceania                        0.27 -0.47
+Rest of Europe                 1.61  0.00
+South America                  0.79 -0.15
+Developed                      2.49  0.28
+Developing                    -0.65 -0.07
+r(axe1, LE) 0.857  eta2 axe1~statut 0.455  ~région 0.691 
+Contrib ind max axe 2 :    Eswatini      Lesotho     Botswana South Africa 
+        26.3         14.2          8.6          8.3 
+Score min Developed : 1.63 Romania  ; Developing au-dessus : 5 
+      Bahamas, The Russian Federation            Belarus         Montenegro 
+              2.22               1.98               1.91               1.74 
+         Singapore 
+              1.66 
+            predit
+reel         Developed Developing
+  Developed         37          0
+  Developing        23        119
+Bien classés : 87.2 %
+% inertie expliquée k=1..8 : 0 43.8 57.5 68.6 74.1 76.7 78.9 80.5 
+Hauteurs des derniers regroupements CAH : 30.4 17.2 15.4 11 6.7 6.6 
+Accord kmeans / CAH :
+               CAH
+kmeans           1  2  3
+  Haut           0  1 48
+  Intermédiaire  3 69  2
+  Bas           56  0  0
+               
+grp             Developed Developing
+  Haut                 37         12
+  Intermédiaire         0         74
+  Bas                   0         56
+            grp GDP_per_capita Schooling Life_expectancy Under_five_deaths
+1          Haut      20658.500 11.256250        78.54375           5.87500
+2 Intermédiaire       4496.156  8.071875        72.63125          21.66875
+3           Bas       1022.156  3.937500        57.16563          94.54375
+  Incidents_HIV Alcohol_consumption
+1         0.080           10.145625
+2         0.150            2.861875
+3         0.885            1.678750
+grp
+         Haut Intermédiaire           Bas 
+           49            74            56 
+% Afrique dans Bas : 75 
+Developing dans Haut : Antigua and Barbuda Argentina Bahamas, The Barbados Belarus Chile Grenada Montenegro Russian Federation Serbia St. Lucia Venezuela, RB 
+Developed hors Haut :  
+eta2 LE ~ classes : 0.756  ~ statut : 0.288  ~ région : 0.653 
+
+===== Annexe : ACP ciblées =====
+       eigenvalue percentage of variance cumulative percentage of variance
+comp 1       2.55                  85.05                             85.05
+comp 2       0.26                   8.81                             93.86
+comp 3       0.18                   6.14                            100.00
+                Dim.1 Dim.2
+log_GDP          0.94 -0.07
+Schooling        0.91  0.39
+Life_expectancy  0.92 -0.32
+           Dim.1 Dim.2
+Developed   2.02  0.09
+Developing -0.53 -0.02
+eta2 axe1 ~ statut 0.418 
+       eigenvalue percentage of variance cumulative percentage of variance
+comp 1       3.53                  70.52                             70.52
+comp 2       0.72                  14.34                             84.86
+comp 3       0.54                  10.81                             95.67
+comp 4       0.19                   3.88                             99.56
+comp 5       0.02                   0.44                            100.00
+                Dim.1 Dim.2
+Hepatitis_B      0.86  0.39
+Measles          0.71 -0.36
+Polio            0.96  0.15
+Diphtheria       0.96  0.19
+Adult_mortality -0.67  0.61
+           Dim.1 Dim.2
+Developed   1.31 -0.52
+Developing -0.34  0.14
+eta2 axe1 vaccins ~ statut 0.126 
+   
+    Developed Developing
+  1        36         85
+  2         1         57
+  Group.1 Hepatitis_B Measles Polio Diphtheria
+1       1        91.3    85.5  94.1       94.1
+2       2        69.6    60.4  70.5       69.9
+
+Fin.
